@@ -1,0 +1,509 @@
+/* Windows 11 reading surface: palette, typography, and component styling for rendered Markdown. */
+
+:root,
+html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #1b1b1b;
+    --fg-muted: #5d5d5d;
+    --border: #e0e0e0;
+    --border-strong: #c7c7c7;
+    --subtle: rgba(0, 0, 0, 0.04);
+    --subtle-strong: rgba(0, 0, 0, 0.07);
+    --code-bg: #f6f6f6;
+    --code-header-bg: #efefef;
+    --inline-code-bg: rgba(0, 0, 0, 0.06);
+    --print-link: #005fb8;
+    --link: var(--print-link);
+    --accent: #0067c0;
+    --mark-bg: #fff1a8;
+    --selection: rgba(0, 103, 192, 0.25);
+    --scroll-thumb: rgba(0, 0, 0, 0.35);
+    --scroll-thumb-hover: rgba(0, 0, 0, 0.55);
+    --alert-note: #0969da;
+    --alert-tip: #1a7f37;
+    --alert-important: #8250df;
+    --alert-warning: #9a6700;
+    --alert-caution: #cf222e;
+}
+
+/* Paper is white, so a dark-theme document prints with the light palette. */
+@media not print {
+    html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #202020;
+        --fg: #ececec;
+        --fg-muted: #a6a6a6;
+        --border: #3a3a3a;
+        --border-strong: #565656;
+        --subtle: rgba(255, 255, 255, 0.04);
+        --subtle-strong: rgba(255, 255, 255, 0.08);
+        --code-bg: #272727;
+        --code-header-bg: #2f2f2f;
+        --inline-code-bg: rgba(255, 255, 255, 0.1);
+        --link: #60cdff;
+        --accent: #60cdff;
+        --mark-bg: #6b5900;
+        --selection: rgba(96, 205, 255, 0.3);
+        --scroll-thumb: rgba(255, 255, 255, 0.35);
+        --scroll-thumb-hover: rgba(255, 255, 255, 0.55);
+        --alert-note: #4493f8;
+        --alert-tip: #3fb950;
+        --alert-important: #ab7df8;
+        --alert-warning: #d29922;
+        --alert-caution: #f85149;
+    }
+}
+
+:root {
+    --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-code: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+    --font-size: 16px;
+    --content-width: 900px;
+    --radius: 8px;
+    --radius-small: 4px;
+    --bottom-inset: 0px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    scroll-padding-top: 16px;
+    /* Find and jumps keep their target out from under the host's floating find box. */
+    scroll-padding-bottom: var(--bottom-inset);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: var(--font-size) / 1.65 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+}
+
+::selection {
+    background: var(--selection);
+}
+
+/* Win11-style thin scrollbars */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border: 4px solid transparent;
+    border-radius: 8px;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+#doc {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 36px 48px calc(120px + var(--bottom-inset));
+}
+
+.chunk {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+}
+
+/* Set while a reload puts the reading position back, which does its own anchoring. */
+html.restoring-position,
+html.restoring-position body {
+    overflow-anchor: none;
+}
+
+/* A windowed page sets each chunk's skipped height itself, and only the chunks near the window pay for layout. */
+html.windowed .chunk {
+    content-visibility: auto;
+    contain-intrinsic-size: none;
+}
+
+#doc > .chunk:first-child > :first-child {
+    margin-top: 0;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    margin: 1.6em 0 0.6em;
+    font-weight: 600;
+    line-height: 1.25;
+    scroll-margin-top: 16px;
+}
+
+h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h5 { font-size: 0.875em; }
+h6 { font-size: 0.85em; color: var(--fg-muted); }
+
+p, ul, ol, dl, blockquote, pre, figure, details {
+    margin: 0 0 1em;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+strong { font-weight: 600; }
+
+hr {
+    height: 1px;
+    margin: 2em 0;
+    padding: 0;
+    border: 0;
+    background: var(--border);
+}
+
+blockquote {
+    padding: 0.25em 1em;
+    border-left: 4px solid var(--border-strong);
+    color: var(--fg-muted);
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+ul, ol { padding-left: 2em; }
+li + li { margin-top: 0.25em; }
+li > ul, li > ol { margin: 0.25em 0 0; }
+
+.contains-task-list { list-style: none; padding-left: 1.4em; }
+.task-list-item input {
+    margin: 0 0.5em 0.2em -1.4em;
+    vertical-align: middle;
+    accent-color: var(--accent);
+}
+
+dt { margin-top: 1em; font-weight: 600; }
+dd { margin: 0.25em 0 0 1.5em; }
+
+mark { background: var(--mark-bg); color: inherit; padding: 0 0.15em; border-radius: 2px; }
+
+/* Find in a windowed document highlights matches itself, because the browser's find only sees what is loaded. */
+::highlight(find-all) { background-color: var(--mark-bg); color: inherit; }
+::highlight(find-active) { background-color: var(--accent); color: var(--bg); }
+ins { text-decoration: underline; text-decoration-color: var(--accent); }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+sub, sup { line-height: 0; }
+
+kbd {
+    display: inline-block;
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-small);
+    background: var(--subtle);
+    font: 0.85em var(--font-code);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-small);
+}
+
+figure { text-align: center; }
+figcaption { margin-top: 0.4em; color: var(--fg-muted); font-size: 0.9em; }
+
+details {
+    padding: 0.5em 1em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+summary { cursor: pointer; font-weight: 600; }
+
+/* Inline code */
+:not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--inline-code-bg);
+    font: 0.875em var(--font-code);
+}
+
+/* Code blocks */
+.code-block {
+    margin: 0 0 1em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    overflow: hidden;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 2px 6px 2px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--code-header-bg);
+    color: var(--fg-muted);
+    font-size: 0.8125em;
+    user-select: none;
+}
+
+.code-lang { font-weight: 600; letter-spacing: 0.02em; }
+
+.code-copy {
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.code-copy:hover { background: var(--subtle-strong); color: var(--fg); }
+.code-copy:active { background: var(--subtle); }
+.code-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.code-copy.copied { color: var(--alert-tip); }
+
+.code-block pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: transparent;
+    font: 0.875em / 1.55 var(--font-code);
+    tab-size: 4;
+}
+
+.code-block pre code {
+    padding: 0;
+    background: none;
+    font: inherit;
+    white-space: pre;
+    word-wrap: normal;
+}
+
+/* Tables */
+.table-wrap {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 1em;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.table-wrap table {
+    border-collapse: collapse;
+    width: auto;
+    margin: 0;
+}
+
+.table-wrap th,
+.table-wrap td {
+    padding: 0.5em 0.9em;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    text-align: left;
+}
+
+.table-wrap th + th,
+.table-wrap td + td {
+    border-left: 1px solid var(--border);
+}
+
+.table-wrap thead th {
+    border-top: 0;
+    background: var(--subtle-strong);
+    font-weight: 600;
+}
+
+.table-wrap tbody tr:nth-child(even) { background: var(--subtle); }
+.table-wrap tbody tr:hover { background: var(--subtle-strong); }
+.table-wrap td > :last-child,
+.table-wrap th > :last-child { margin-bottom: 0; }
+
+/* Alerts (GitHub-style callouts) */
+.markdown-alert {
+    margin: 0 0 1em;
+    padding: 0.5em 1em 0.6em;
+    border-left: 4px solid var(--alert-color, var(--alert-note));
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: color-mix(in srgb, var(--alert-color, var(--alert-note)) 10%, transparent);
+}
+
+.markdown-alert > :last-child { margin-bottom: 0; }
+.markdown-alert-note { --alert-color: var(--alert-note); }
+.markdown-alert-tip { --alert-color: var(--alert-tip); }
+.markdown-alert-important { --alert-color: var(--alert-important); }
+.markdown-alert-warning { --alert-color: var(--alert-warning); }
+.markdown-alert-caution { --alert-color: var(--alert-caution); }
+
+.markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 0.35em;
+    color: var(--alert-color);
+    font-weight: 600;
+}
+
+.markdown-alert-title svg { fill: currentColor; flex: none; }
+
+/* Footnotes */
+.footnotes {
+    margin-top: 2.5em;
+    color: var(--fg-muted);
+    font-size: 0.9em;
+}
+.footnotes hr { margin-bottom: 1em; }
+.footnotes ol { padding-left: 1.5em; }
+.footnotes p { margin: 0; }
+.footnote-ref, .footnote-back-ref { text-decoration: none; }
+
+/* Math and diagrams */
+.math:not(.rendered) { opacity: 0.55; }
+div.math { margin: 1em 0; overflow-x: auto; text-align: center; }
+.katex-display { margin: 0; }
+
+.diagram {
+    margin: 0 0 1em;
+    padding: 16px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.diagram-source {
+    margin: 0;
+    color: var(--fg-muted);
+    font: 0.8125em var(--font-code);
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.diagram svg { max-width: 100%; height: auto; }
+
+/* An image zoomed past the page scrolls inside its paragraph instead of widening the page. */
+.zoom-scroll { overflow-x: auto; }
+
+/* Floats over the diagram or image under the pointer; the page places it. */
+#image-tools {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+#image-tools[hidden] { display: none; }
+
+#image-tools button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+}
+
+#image-tools button:hover:not(:disabled) { background: var(--subtle); }
+#image-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#image-tools button:disabled { opacity: 0.4; cursor: default; }
+
+#image-tools .zoom-level {
+    min-width: 3.4em;
+    color: var(--fg-muted);
+    font: 12px var(--font-body);
+    text-align: center;
+}
+
+.diagram[data-kind="graphviz"] svg text { font-family: var(--font-body); }
+.diagram[data-kind="graphviz"] svg [stroke="black"] { stroke: var(--fg); }
+.diagram[data-kind="graphviz"] svg [fill="black"] { fill: var(--fg); }
+.diagram[data-kind="graphviz"] svg polygon[fill="white"] { fill: transparent; }
+
+.diagram-error {
+    padding: 10px 14px;
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--alert-caution) 12%, transparent);
+    color: var(--alert-caution);
+    text-align: left;
+}
+
+.diagram-error pre {
+    margin: 0.4em 0 0;
+    color: var(--fg);
+    font: 0.8125em var(--font-code);
+    white-space: pre-wrap;
+}
+
+/* Drag and drop */
+#drop-overlay {
+    position: fixed;
+    inset: 12px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--bg) 88%, var(--accent));
+    color: var(--accent);
+    font-size: 1.25em;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+#drop-overlay[hidden] { display: none; }
+
+@media (max-width: 720px) {
+    #doc { padding: 24px 18px calc(80px + var(--bottom-inset)); }
+}
+
+@media print {
+    html, body { background: #fff; }
+    #doc { max-width: none; padding: 0; }
+    .chunk, html.windowed .chunk { content-visibility: visible; }
+    /* Chunks not loaded are empty placeholders, which would print as blank pages. */
+    html.windowed .chunk:empty { display: none; }
+    .code-copy { display: none; }
+    #image-tools { display: none; }
+    /* A picture zoomed on screen prints at the size that fits the paper. */
+    [data-zoomed] { width: auto !important; max-width: 100% !important; }
+    .diagram[data-zoomed] svg { width: auto !important; max-width: 100% !important; }
+    .code-block pre code { white-space: pre-wrap; }
+    /* The host's accent replaces --link on screen, and a dark theme's accent is too pale for paper. */
+    a { color: var(--print-link); }
+    /* Mermaid bakes the dark theme into its SVG; Graphviz follows the palette and needs no inversion. */
+    html[data-theme="dark"] .diagram[data-kind="mermaid"] svg { filter: invert(1) hue-rotate(180deg); }
+}

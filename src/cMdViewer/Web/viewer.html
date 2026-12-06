@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <!-- Pictures and media come only from this app and the virtual hosts that map local drives, so a document can never reach the network. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://drive-a.local https://drive-b.local https://drive-c.local https://drive-d.local https://drive-e.local https://drive-f.local https://drive-g.local https://drive-h.local https://drive-i.local https://drive-j.local https://drive-k.local https://drive-l.local https://drive-m.local https://drive-n.local https://drive-o.local https://drive-p.local https://drive-q.local https://drive-r.local https://drive-s.local https://drive-t.local https://drive-u.local https://drive-v.local https://drive-w.local https://drive-x.local https://drive-y.local https://drive-z.local https://doc-unc.local; font-src 'self' data:; connect-src 'self'; media-src https://drive-a.local https://drive-b.local https://drive-c.local https://drive-d.local https://drive-e.local https://drive-f.local https://drive-g.local https://drive-h.local https://drive-i.local https://drive-j.local https://drive-k.local https://drive-l.local https://drive-m.local https://drive-n.local https://drive-o.local https://drive-p.local https://drive-q.local https://drive-r.local https://drive-s.local https://drive-t.local https://drive-u.local https://drive-v.local https://drive-w.local https://drive-x.local https://drive-y.local https://drive-z.local https://doc-unc.local; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>cMdViewer</title>
+    <link rel="icon" href="data:,">
+    <base id="doc-base" href="https://app.example/">
+    <link rel="stylesheet" href="css/viewer.css">
+    <link rel="stylesheet" href="css/highlight.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <main id="doc" class="markdown-body"></main>
+    <div id="drop-overlay" hidden><span>Drop a Markdown file to open it</span></div>
+</body>
+</html>

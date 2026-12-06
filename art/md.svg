@@ -1,0 +1,42 @@
+<!-- cMdViewer — violet Markdown chip on a document -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="md-paper" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9EDF3"/>
+    </linearGradient>
+    <linearGradient id="md-fold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#E6EBF1"/><stop offset="1" stop-color="#C3CCD8"/>
+    </linearGradient>
+    <linearGradient id="md-violet" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#A990FF"/><stop offset="1" stop-color="#5A3BD1"/>
+    </linearGradient>
+    <filter id="md-shBase" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="k"/><feOffset in="k" dy="4" result="ko"/>
+      <feComponentTransfer in="ko" result="ks"><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="a"/><feOffset in="a" dy="1" result="ao"/>
+      <feComponentTransfer in="ao" result="as"><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+      <feMerge><feMergeNode in="ks"/><feMergeNode in="as"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="md-shHero" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="k"/><feOffset in="k" dy="6" result="ko"/>
+      <feComponentTransfer in="ko" result="ks"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="a"/><feOffset in="a" dy="1" result="ao"/>
+      <feComponentTransfer in="ao" result="as"><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode in="ks"/><feMergeNode in="as"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#md-shBase)">
+    <path d="M46,18H122L166,62V192A22,22 0 0 1 144,214H46A22,22 0 0 1 24,192V40A22,22 0 0 1 46,18Z" fill="url(#md-paper)"/>
+    <rect x="48" y="50" width="52" height="12" rx="6" fill="#C7D0DC"/>
+    <rect x="48" y="76" width="92" height="12" rx="6" fill="#C7D0DC"/>
+    <rect x="48" y="102" width="70" height="12" rx="6" fill="#C7D0DC"/>
+    <path d="M122,18V48A14,14 0 0 0 136,62H166Z" fill="url(#md-fold)"/>
+    <path d="M46,18H122L166,62V192A22,22 0 0 1 144,214H46A22,22 0 0 1 24,192V40A22,22 0 0 1 46,18Z" fill="none" stroke="#0B2140" stroke-opacity="0.16" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#md-shHero)">
+    <rect x="86" y="132" width="150" height="100" rx="24" fill="url(#md-violet)"/>
+    <path d="M111,204V160L131,182L151,160V204" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M197,160V188" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M183,188H211L197,204Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

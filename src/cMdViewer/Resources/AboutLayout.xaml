@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window -->
+    <sys:Double x:Key="AboutWindowWidth">640</sys:Double>
+    <sys:Double x:Key="AboutWindowHeight">780</sys:Double>
+    <sys:Double x:Key="AboutWindowMinWidth">480</sys:Double>
+    <sys:Double x:Key="AboutWindowMinHeight">520</sys:Double>
+    <sys:Double x:Key="AboutWindowMaxWidth">960</sys:Double>
+    <sys:Double x:Key="AboutWindowMaxHeight">1400</sys:Double>
+
+    <!-- Page -->
+    <sys:Double x:Key="AboutContentMaxWidth">640</sys:Double>
+    <Thickness x:Key="AboutPagePadding">32,0,32,40</Thickness>
+    <Thickness x:Key="AboutSectionHeaderMargin">0,36,0,8</Thickness>
+    <Thickness x:Key="AboutSectionIntroMargin">0,0,0,12</Thickness>
+    <Thickness x:Key="AboutCardMargin">0,0,0,4</Thickness>
+
+    <!-- Identity -->
+    <sys:Double x:Key="AboutIconSize">96</sys:Double>
+    <Thickness x:Key="AboutIdentityMargin">0,24,0,0</Thickness>
+    <Thickness x:Key="AboutNameMargin">0,20,0,0</Thickness>
+    <Thickness x:Key="AboutTaglineMargin">0,4,0,0</Thickness>
+    <Thickness x:Key="AboutVersionMargin">0,16,0,0</Thickness>
+
+    <!-- Badges -->
+    <CornerRadius x:Key="AboutBadgeCornerRadius">10</CornerRadius>
+    <Thickness x:Key="AboutBadgeBorderThickness">1</Thickness>
+    <Thickness x:Key="AboutBadgePadding">10,2,10,3</Thickness>
+    <Thickness x:Key="AboutBadgeMargin">12,0,0,0</Thickness>
+
+    <!-- A notice -->
+    <Thickness x:Key="AboutNoticeNoteMargin">0,0,0,12</Thickness>
+    <Thickness x:Key="AboutLicensePadding">16,12,16,14</Thickness>
+    <Thickness x:Key="AboutLinkMargin">0,12,0,0</Thickness>
+    <sys:Double x:Key="AboutLicenseFontSize">12</sys:Double>
+    <sys:Double x:Key="AboutLicenseLineHeight">18</sys:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,94 @@
+<ui:FluentWindow x:Class="cMdViewer.Views.MainPrintWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+                 xmlns:vm="clr-namespace:cMdViewer.ViewModels"
+                 xmlns:settings="clr-namespace:cMdViewer.Core.Settings;assembly=cMdViewer.Core"
+                 mc:Ignorable="d"
+                 d:DataContext="{d:DesignInstance Type=vm:MainPrintViewModel}"
+                 Title="{Binding WindowTitle}"
+                 Width="{DynamicResource MainPrintWindowWidth}"
+                 Height="{DynamicResource MainPrintWindowHeight}"
+                 MinWidth="{x:Static settings:AppSettings.MinWindowWidth}"
+                 MinHeight="{x:Static settings:AppSettings.MinWindowHeight}"
+                 ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True">
+
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0"
+                     Title="{Binding WindowTitle}"
+                     ShowMinimize="False">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/cMdViewer;component/Assets/AppIcon32.png" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <!-- The progress bar rides the header's bottom edge, like the loading bar of the reading view. -->
+        <Grid x:Name="HeaderBar" Grid.Row="1">
+            <Grid Margin="{StaticResource CommandBarPadding}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="StatusText"
+                           Grid.Column="0"
+                           Margin="{StaticResource MainPrintStatusMargin}"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           Text="{Binding StatusText}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding StatusText}"
+                           AutomationProperties.LiveSetting="Polite" />
+
+                <ui:Button x:Name="CloseButton"
+                           Grid.Column="1"
+                           MinWidth="{StaticResource MainPrintCloseButtonMinWidth}"
+                           Height="{StaticResource ToolbarButtonSize}"
+                           Content="{Binding CloseButtonText}"
+                           Command="{Binding CloseCommand}" />
+            </Grid>
+
+            <ProgressBar VerticalAlignment="Bottom"
+                         IsHitTestVisible="False"
+                         Maximum="{StaticResource LoadProgressMaximum}"
+                         Value="{Binding Progress, Mode=OneWay}"
+                         IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}"
+                         Visibility="{Binding IsWorking, Converter={StaticResource BooleanToVisibility}}"
+                         AutomationProperties.Name="Preparing document" />
+        </Grid>
+
+        <ui:InfoBar x:Name="ErrorBar"
+                    Grid.Row="2"
+                    Margin="{StaticResource InfoBarMargin}"
+                    Severity="Error"
+                    Title="Error"
+                    Message="{Binding ErrorMessage}"
+                    IsClosable="False"
+                    IsOpen="{Binding HasError, Mode=OneWay}" />
+
+        <Border Grid.Row="3"
+                BorderThickness="{StaticResource MainPrintBodyBorderThickness}"
+                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+            <Grid Background="{DynamicResource LayerFillColorDefaultBrush}">
+                <wv2:WebView2 x:Name="WebView" AutomationProperties.Name="Document to print" />
+            </Grid>
+        </Border>
+    </Grid>
+</ui:FluentWindow>

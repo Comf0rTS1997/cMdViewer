@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>cMdViewer.LoadProbe</RootNamespace>
+    <Description>Starts the app's services in a process of its own and reports which assemblies they loaded</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\cMdViewer\cMdViewer.csproj" />
+  </ItemGroup>
+
+</Project>

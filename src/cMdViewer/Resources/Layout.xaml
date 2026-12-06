@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Tab strip -->
+    <Thickness x:Key="TabStripPadding">8,0,8,0</Thickness>
+    <Thickness x:Key="TabStripBorderThickness">0,0,0,1</Thickness>
+    <sys:Double x:Key="TabHeight">32</sys:Double>
+    <sys:Double x:Key="TabMinWidth">120</sys:Double>
+    <sys:Double x:Key="TabMaxWidth">240</sys:Double>
+    <Thickness x:Key="TabHoverMargin">1,3,1,3</Thickness>
+    <Thickness x:Key="TabContentPadding">12,0,6,0</Thickness>
+    <sys:Double x:Key="TabIndicatorHeight">3</sys:Double>
+    <Thickness x:Key="TabIndicatorMargin">12,0,12,0</Thickness>
+    <CornerRadius x:Key="TabIndicatorCornerRadius">1.5</CornerRadius>
+    <sys:Double x:Key="TabCloseButtonSize">20</sys:Double>
+    <sys:Double x:Key="TabCloseIconSize">12</sys:Double>
+    <Thickness x:Key="TabCloseButtonMargin">8,0,0,0</Thickness>
+
+    <!-- Command bar: about as tall as the Windows 11 Notepad command row. -->
+    <Thickness x:Key="CommandBarPadding">6,2,6,2</Thickness>
+    <sys:Double x:Key="ToolbarButtonSize">28</sys:Double>
+    <Thickness x:Key="ToolbarButtonPadding">0</Thickness>
+    <Thickness x:Key="ToolbarButtonMargin">1,0,1,0</Thickness>
+    <sys:Double x:Key="ToolbarIconSize">16</sys:Double>
+    <sys:Double x:Key="ToolbarSeparatorWidth">1</sys:Double>
+    <sys:Double x:Key="ToolbarSeparatorHeight">16</sys:Double>
+    <Thickness x:Key="ToolbarSeparatorMargin">5,0,5,0</Thickness>
+    <sys:Double x:Key="ZoomLabelMinWidth">48</sys:Double>
+    <Thickness x:Key="ZoomLabelPadding">6,0,6,0</Thickness>
+    <Thickness x:Key="DropDownButtonPadding">6,0,6,0</Thickness>
+    <sys:Double x:Key="RecentMenuItemMaxWidth">420</sys:Double>
+    <sys:Double x:Key="LoadProgressMaximum">1</sys:Double>
+
+    <!-- Find box: a card floating over the bottom centre of the page. -->
+    <sys:Double x:Key="FindBoxWidth">240</sys:Double>
+    <sys:Double x:Key="FindBoxHeight">32</sys:Double>
+    <Thickness x:Key="FindBoxPadding">8,0,8,0</Thickness>
+    <Thickness x:Key="FindCardPadding">3</Thickness>
+    <Thickness x:Key="FindCardBorderThickness">1</Thickness>
+    <Thickness x:Key="FindCardShadowSpace">12</Thickness>
+    <sys:Double x:Key="FindPopupBottomOffset">4</sys:Double>
+    <sys:Double x:Key="FindButtonSize">32</sys:Double>
+    <Thickness x:Key="FindButtonsMargin">2,0,0,0</Thickness>
+    <sys:Double x:Key="FindStatusMinWidth">64</sys:Double>
+    <Thickness x:Key="FindStatusMargin">8,0,4,0</Thickness>
+    <DropShadowEffect x:Key="FindCardShadow" BlurRadius="16" ShadowDepth="3" Direction="270" Opacity="0.22" Color="Black" />
+
+    <!-- Error bar -->
+    <Thickness x:Key="InfoBarMargin">8,0,8,8</Thickness>
+
+    <!-- Body -->
+    <Thickness x:Key="BodyBorderThickness">0,1,0,1</Thickness>
+    <Thickness x:Key="PaneDividerThickness">0,0,1,0</Thickness>
+    <sys:Double x:Key="OutlinePaneWidth">260</sys:Double>
+    <!-- The editor and the reading view each keep at least this much, which still fits the smallest window beside the outline. -->
+    <sys:Double x:Key="PaneMinWidth">220</sys:Double>
+    <sys:Double x:Key="PaneSplitterWidth">5</sys:Double>
+    <Thickness x:Key="OutlineHeaderMargin">16,12,16,8</Thickness>
+    <Thickness x:Key="OutlineListMargin">4,0,4,8</Thickness>
+    <Thickness x:Key="OutlineEmptyMargin">16,4,16,0</Thickness>
+
+    <!-- Empty state -->
+    <sys:Double x:Key="EmptyStateButtonMinWidth">140</sys:Double>
+    <Thickness x:Key="EmptyStateButtonPadding">20,8,20,8</Thickness>
+
+    <!-- Status bar -->
+    <Thickness x:Key="StatusBarPadding">12,2,12,2</Thickness>
+    <sys:Double x:Key="StatusZoomButtonHeight">22</sys:Double>
+    <sys:Double x:Key="StatusZoomFontSize">12</sys:Double>
+    <Thickness x:Key="StatusDetailsMargin">24,0,0,0</Thickness>
+
+    <!-- Print window: opens at the main window's default size. -->
+    <sys:Double x:Key="MainPrintWindowWidth">1100</sys:Double>
+    <sys:Double x:Key="MainPrintWindowHeight">760</sys:Double>
+    <Thickness x:Key="MainPrintStatusMargin">8,0,8,0</Thickness>
+    <sys:Double x:Key="MainPrintCloseButtonMinWidth">80</sys:Double>
+    <Thickness x:Key="MainPrintBodyBorderThickness">0,1,0,0</Thickness>
+
+</ResourceDictionary>

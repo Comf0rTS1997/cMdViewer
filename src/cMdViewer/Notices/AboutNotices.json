@@ -1,0 +1,97 @@
+[
+  {
+    "name": "AvalonEdit",
+    "summary": "Text editor",
+    "license": "MIT",
+    "link": "https://github.com/icsharpcode/AvalonEdit",
+    "file": "AboutNoticeAvalonEdit.txt"
+  },
+  {
+    "name": "CommunityToolkit.Mvvm",
+    "summary": "MVVM helpers",
+    "license": "MIT",
+    "link": "https://github.com/CommunityToolkit/dotnet",
+    "file": "AboutNoticeCommunityToolkitMvvm.txt"
+  },
+  {
+    "name": "Expat",
+    "summary": "XML parsing, built into Viz.js",
+    "license": "MIT",
+    "link": "https://libexpat.github.io",
+    "file": "AboutNoticeExpat.txt"
+  },
+  {
+    "name": "Graphviz",
+    "summary": "Graph layout, built into Viz.js",
+    "license": "EPL-1.0",
+    "link": "https://graphviz.org",
+    "file": "AboutNoticeGraphviz.txt"
+  },
+  {
+    "name": "highlight.js",
+    "summary": "Syntax highlighting",
+    "license": "BSD-3-Clause",
+    "link": "https://highlightjs.org",
+    "file": "AboutNoticeHighlightJs.txt"
+  },
+  {
+    "name": "KaTeX",
+    "summary": "Math typesetting",
+    "license": "MIT",
+    "link": "https://katex.org",
+    "file": "AboutNoticeKatex.txt"
+  },
+  {
+    "name": "KaTeX fonts",
+    "summary": "Fonts for math typesetting",
+    "license": "OFL-1.1",
+    "link": "https://katex.org",
+    "file": "AboutNoticeKatexFonts.txt"
+  },
+  {
+    "name": "Markdig",
+    "summary": "Markdown parsing and HTML rendering",
+    "license": "BSD-2-Clause",
+    "link": "https://github.com/xoofx/markdig",
+    "file": "AboutNoticeMarkdig.txt"
+  },
+  {
+    "name": "Mermaid",
+    "summary": "Diagrams",
+    "license": "MIT",
+    "link": "https://mermaid.js.org",
+    "note": "Mermaid's build also contains other open-source libraries, among them d3, DOMPurify, dagre, Cytoscape.js and Day.js. They carry their own permissive licenses, which the Mermaid project lists.",
+    "file": "AboutNoticeMermaid.txt"
+  },
+  {
+    "name": "Microsoft Edge WebView2",
+    "summary": "Embedded web view",
+    "license": "BSD-style",
+    "link": "https://developer.microsoft.com/microsoft-edge/webview2/",
+    "note": "This is the license of the WebView2 SDK that ships with the app. The WebView2 Runtime that draws the pages is installed separately and comes with its own Microsoft license terms.",
+    "file": "AboutNoticeWebView2.txt"
+  },
+  {
+    "name": "Microsoft.Extensions.DependencyInjection",
+    "summary": "Dependency injection",
+    "license": "MIT",
+    "link": "https://github.com/dotnet/runtime",
+    "file": "AboutNoticeMicrosoftExtensionsDependencyInjection.txt"
+  },
+  {
+    "name": "Viz.js",
+    "summary": "Graphviz diagrams",
+    "license": "MIT",
+    "link": "https://github.com/mdaines/viz-js",
+    "note": "Viz.js contains Graphviz and Expat, which are listed on their own.",
+    "file": "AboutNoticeVizJs.txt"
+  },
+  {
+    "name": "WPF-UI",
+    "summary": "Fluent controls and theming",
+    "license": "MIT",
+    "link": "https://github.com/lepoco/wpfui",
+    "note": "The notices of the icon fonts and other components that WPF-UI includes follow its license.",
+    "file": "AboutNoticeWpfUi.txt"
+  }
+]

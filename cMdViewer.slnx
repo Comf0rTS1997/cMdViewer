@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/cMdViewer.Core/cMdViewer.Core.csproj" />
+    <Project Path="src/cMdViewer.Editor/cMdViewer.Editor.csproj" />
+    <Project Path="src/cMdViewer/cMdViewer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/cMdViewer.LoadProbe/cMdViewer.LoadProbe.csproj" />
+    <Project Path="tests/cMdViewer.Tests/cMdViewer.Tests.csproj" />
+  </Folder>
+</Solution>

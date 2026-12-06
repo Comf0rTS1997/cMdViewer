@@ -1,0 +1,323 @@
+<ui:FluentWindow x:Class="cMdViewer.Views.SettingsWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:cMdViewer.ViewModels"
+                 mc:Ignorable="d"
+                 d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+                 Title="Settings"
+                 Width="{DynamicResource SettingsWindowWidth}"
+                 Height="{DynamicResource SettingsWindowHeight}"
+                 MinWidth="{DynamicResource SettingsWindowMinWidth}"
+                 MinHeight="{DynamicResource SettingsWindowMinHeight}"
+                 MaxWidth="{DynamicResource SettingsWindowMaxWidth}"
+                 MaxHeight="{DynamicResource SettingsWindowMaxHeight}"
+                 ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True">
+
+    <ui:FluentWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/cMdViewer;component/Resources/SettingsLayout.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SettingsSectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                <Setter Property="Margin" Value="{StaticResource SettingsSectionHeaderMargin}" />
+            </Style>
+
+            <Style x:Key="SettingsDescriptionStyle" TargetType="ui:TextBlock">
+                <Setter Property="FontTypography" Value="Caption" />
+                <Setter Property="Appearance" Value="Secondary" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="{StaticResource SettingsDescriptionMargin}" />
+            </Style>
+
+            <Style x:Key="SettingsCardStyle" TargetType="ui:CardControl" BasedOn="{StaticResource {x:Type ui:CardControl}}">
+                <Setter Property="Margin" Value="{StaticResource SettingsCardMargin}" />
+            </Style>
+
+            <DataTemplate x:Key="SettingsFontItemTemplate">
+                <TextBlock Text="{Binding}" FontFamily="{Binding TargetNullValue={x:Static SystemFonts.MessageFontFamily}}" />
+            </DataTemplate>
+        </ResourceDictionary>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0"
+                     Title="Settings"
+                     ShowMinimize="False"
+                     ShowMaximize="False"
+                     CanMaximize="False">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/cMdViewer;component/Assets/AppIcon32.png" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="{StaticResource SettingsContentMaxWidth}" Margin="{StaticResource SettingsPagePadding}">
+
+                <!-- Appearance -->
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}"
+                           Margin="{StaticResource SettingsFirstSectionHeaderMargin}"
+                           Text="Appearance" />
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon DarkTheme24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="App theme" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Choose light or dark, or follow the Windows setting." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ComboBox Width="{StaticResource SettingsPickerWidth}"
+                              AutomationProperties.Name="App theme"
+                              ItemsSource="{Binding Themes}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Mode"
+                              SelectedValue="{Binding SelectedTheme, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <!-- Reading -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderStyle}" Text="Reading" />
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon TextFont24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Text font" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Used for paragraphs, lists, tables and headings." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ComboBox Width="{StaticResource SettingsPickerWidth}"
+                              MaxDropDownHeight="{StaticResource SettingsFontDropDownMaxHeight}"
+                              AutomationProperties.Name="Text font"
+                              ItemsSource="{Binding BodyFonts}"
+                              ItemTemplate="{StaticResource SettingsFontItemTemplate}"
+                              SelectedItem="{Binding BodyFont, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon Code24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Code font" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Used for code blocks and inline code. Fixed-width fonts are listed." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ComboBox Width="{StaticResource SettingsPickerWidth}"
+                              MaxDropDownHeight="{StaticResource SettingsFontDropDownMaxHeight}"
+                              AutomationProperties.Name="Code font"
+                              ItemsSource="{Binding CodeFonts}"
+                              ItemTemplate="{StaticResource SettingsFontItemTemplate}"
+                              SelectedItem="{Binding CodeFont, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon TextFontSize24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Text size" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Headings and code scale with the text size." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:NumberBox Width="{StaticResource SettingsNumberBoxWidth}"
+                                  AutomationProperties.Name="Text size"
+                                  Minimum="{Binding MinFontSize, Mode=OneTime}"
+                                  Maximum="{Binding MaxFontSize, Mode=OneTime}"
+                                  ClearButtonEnabled="False"
+                                  SpinButtonPlacementMode="Inline"
+                                  Value="{Binding FontSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </ui:CardControl>
+
+                <Border Margin="{StaticResource SettingsCardMargin}"
+                        Padding="{StaticResource SettingsPanelPadding}"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="{StaticResource SettingsPanelBorderThickness}"
+                        CornerRadius="{StaticResource ControlCornerRadius}">
+                    <StackPanel>
+                        <TextBlock Text="Preview" />
+                        <Border Margin="{StaticResource SettingsPreviewMargin}"
+                                Padding="{StaticResource SettingsPreviewPadding}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="{StaticResource SettingsPanelBorderThickness}"
+                                CornerRadius="{StaticResource ControlCornerRadius}">
+                            <Border.Background>
+                                <SolidColorBrush Color="{Binding PreviewSurfaceColor}" />
+                            </Border.Background>
+                            <StackPanel>
+                                <TextBlock FontFamily="{Binding BodyFont}"
+                                           FontSize="{Binding PreviewHeadingSize}"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Text="Getting started" />
+                                <TextBlock Margin="{StaticResource SettingsPreviewParagraphMargin}"
+                                           FontFamily="{Binding BodyFont}"
+                                           FontSize="{Binding FontSize}"
+                                           TextWrapping="Wrap">
+                                    <Run Text="Markdown turns plain text into a readable page. Names such as" />
+                                    <Run FontFamily="{Binding CodeFont}"
+                                         FontSize="{Binding PreviewCodeSize}"
+                                         Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                         Text="README.md" />
+                                    <Run Text="appear in the code font." />
+                                </TextBlock>
+                                <Border Margin="{StaticResource SettingsPreviewCodeMargin}"
+                                        Padding="{StaticResource SettingsPreviewCodePadding}"
+                                        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                        CornerRadius="{StaticResource ControlCornerRadius}">
+                                    <TextBlock FontFamily="{Binding CodeFont}"
+                                               FontSize="{Binding PreviewCodeSize}"
+                                               TextWrapping="Wrap"
+                                               Text="let greeting = &quot;Hello, Markdown!&quot;;" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon ArrowUndo24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Reset text settings" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Go back to the default fonts and text size." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:Button Content="Reset" Command="{Binding ResetFontsCommand}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon ZoomIn24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Zoom" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Change it in the reader with Ctrl + mouse wheel or Ctrl + plus and minus. Ctrl + 0 resets it." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{Binding ZoomText}" />
+                        <ui:Button Margin="{StaticResource SettingsInlineSpacing}"
+                                   Content="Reset"
+                                   AutomationProperties.Name="Reset zoom"
+                                   Command="{Binding ResetZoomCommand}" />
+                    </StackPanel>
+                </ui:CardControl>
+
+                <!-- Files -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderStyle}" Text="Files" />
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon Tabs24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Open files in" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="A file you open gets its own window or a new tab in the current one. Links inside a document always open in place." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ComboBox Width="{StaticResource SettingsPickerWidth}"
+                              AutomationProperties.Name="Open files in"
+                              ItemsSource="{Binding OpenModes}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Mode"
+                              SelectedValue="{Binding SelectedOpenMode, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon History24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Remember recent files" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Lists the files you open in the menu at the right of the toolbar. Turn it off to stop remembering them and to hide the list." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:ToggleSwitch AutomationProperties.Name="Remember recent files"
+                                     LabelPosition="Left"
+                                     OnContent="On"
+                                     OffContent="Off"
+                                     IsChecked="{Binding RecentFilesEnabled, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon Delete24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Clear recent files" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="{Binding RecentFilesStatusText}" />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:Button Content="Clear" Command="{Binding ClearRecentFilesCommand}" AutomationProperties.Name="Clear recent files" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon DocumentText24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Register as Markdown viewer" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}"
+                                          Text="Adds cMdViewer to &quot;Open with&quot; and to Windows Default apps for Markdown files. Only you can make it the default app — Windows does not let apps do that themselves." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:ToggleSwitch AutomationProperties.Name="Register as Markdown viewer"
+                                     LabelPosition="Left"
+                                     OnContent="On"
+                                     OffContent="Off"
+                                     IsChecked="{Binding RegisterFileAssociations, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon AppsList24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Default app" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="{Binding AssociationStatusText}" />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:Button Content="Open Default apps"
+                               Icon="{ui:SymbolIcon Open24}"
+                               Command="{Binding OpenDefaultAppsCommand}" />
+                </ui:CardControl>
+
+                <ui:InfoBar Margin="{StaticResource SettingsCardMargin}"
+                            Title="Could not update the file registration"
+                            Message="{Binding AssociationError}"
+                            Severity="Error"
+                            IsClosable="False"
+                            IsOpen="{Binding HasAssociationError, Mode=OneWay}" />
+
+                <!-- Editing -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderStyle}" Text="Editing" />
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon Edit24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Open Markdown files in" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="The view a file starts in. The pencil button or Ctrl+E switches it for the current tab." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ComboBox Width="{StaticResource SettingsPickerWidth}"
+                              AutomationProperties.Name="Open Markdown files in"
+                              ItemsSource="{Binding ViewModes}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Mode"
+                              SelectedValue="{Binding SelectedViewMode, Mode=TwoWay}" />
+                </ui:CardControl>
+
+                <ui:CardControl Style="{StaticResource SettingsCardStyle}" Icon="{ui:SymbolIcon TextNumberListLtr24}">
+                    <ui:CardControl.Header>
+                        <StackPanel>
+                            <TextBlock Text="Line numbers" />
+                            <ui:TextBlock Style="{StaticResource SettingsDescriptionStyle}" Text="Show the line number beside each line in the editor." />
+                        </StackPanel>
+                    </ui:CardControl.Header>
+                    <ui:ToggleSwitch AutomationProperties.Name="Line numbers"
+                                     LabelPosition="Left"
+                                     OnContent="On"
+                                     OffContent="Off"
+                                     IsChecked="{Binding ShowLineNumbers, Mode=TwoWay}" />
+                </ui:CardControl>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ui:FluentWindow>

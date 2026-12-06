@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>cMdViewer.Editor</RootNamespace>
+    <AssemblyName>cMdViewer.Editor</AssemblyName>
+    <Description>The Markdown text editor, loaded the first time a document is edited</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\cMdViewer.Core\cMdViewer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="cMdViewer.Tests" />
+  </ItemGroup>
+
+</Project>

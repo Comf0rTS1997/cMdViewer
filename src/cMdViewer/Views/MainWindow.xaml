@@ -1,0 +1,196 @@
+<ui:FluentWindow x:Class="cMdViewer.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:cMdViewer.ViewModels"
+                 xmlns:settings="clr-namespace:cMdViewer.Core.Settings;assembly=cMdViewer.Core"
+                 mc:Ignorable="d"
+                 d:DataContext="{d:DesignInstance Type=vm:MainWindowViewModel}"
+                 Title="{Binding SelectedTab.Document.WindowTitle}"
+                 MinWidth="{x:Static settings:AppSettings.MinWindowWidth}"
+                 MinHeight="{x:Static settings:AppSettings.MinWindowHeight}"
+                 WindowStartupLocation="CenterScreen"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True"
+                 AllowDrop="True"
+                 DragEnter="OnDragOver"
+                 DragOver="OnDragOver"
+                 Drop="OnDrop">
+
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+
+        <!-- Header-only: each tab's view lives in the tab host below, never inside this control. -->
+        <Style x:Key="TabStripStyle" TargetType="{x:Type TabControl}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabControl}">
+                        <Border Padding="{StaticResource TabStripPadding}"
+                                BorderThickness="{StaticResource TabStripBorderThickness}"
+                                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                            <!-- A scroll bar would cover the tab titles, so an overflowing strip scrolls by wheel and to the selected tab instead. -->
+                            <ScrollViewer Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Disabled"
+                                          PreviewMouseWheel="OnTabStripMouseWheel">
+                                <StackPanel IsItemsHost="True"
+                                            Orientation="Horizontal"
+                                            KeyboardNavigation.TabNavigation="Once"
+                                            KeyboardNavigation.DirectionalNavigation="Cycle" />
+                            </ScrollViewer>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Resting tabs are chromeless like the toolbar buttons; the selected one is marked by the accent line on the strip's divider. -->
+        <Style x:Key="TabStripItemStyle" TargetType="{x:Type TabItem}">
+            <Setter Property="Height" Value="{StaticResource TabHeight}" />
+            <Setter Property="MinWidth" Value="{StaticResource TabMinWidth}" />
+            <Setter Property="MaxWidth" Value="{StaticResource TabMaxWidth}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="ToolTip" Value="{Binding Document.DocumentPath}" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Document.DocumentTitle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabItem}">
+                        <Grid Background="Transparent">
+                            <Grid.InputBindings>
+                                <MouseBinding MouseAction="MiddleClick"
+                                              Command="{Binding DataContext.CloseTabCommand, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                              CommandParameter="{Binding}" />
+                            </Grid.InputBindings>
+                            <Border x:Name="HoverFill"
+                                    Margin="{StaticResource TabHoverMargin}"
+                                    CornerRadius="{DynamicResource ControlCornerRadius}" />
+                            <ContentPresenter Margin="{StaticResource TabContentPadding}"
+                                              VerticalAlignment="Center"
+                                              ContentSource="Header" />
+                            <Border x:Name="SelectionIndicator"
+                                    Height="{StaticResource TabIndicatorHeight}"
+                                    Margin="{StaticResource TabIndicatorMargin}"
+                                    VerticalAlignment="Bottom"
+                                    CornerRadius="{StaticResource TabIndicatorCornerRadius}"
+                                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                    Visibility="Collapsed" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HoverFill" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="SelectionIndicator" Property="Visibility" Value="Visible" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <ui:FluentWindow.InputBindings>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding SelectedTab.Document.OpenFileCommand}" />
+        <KeyBinding Key="F" Modifiers="Control" Command="{Binding SelectedTab.Document.ShowFindCommand}" />
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding SelectedTab.Document.PrintCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding SelectedTab.Document.ToggleEditCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SelectedTab.Document.SaveCommand}" />
+        <KeyBinding Key="B" Modifiers="Control" Command="{Binding SelectedTab.Document.ToggleOutlineCommand}" />
+        <KeyBinding Key="OemComma" Modifiers="Control" Command="{Binding SelectedTab.Document.OpenSettingsCommand}" />
+        <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomInCommand}" />
+        <KeyBinding Key="OemPlus" Modifiers="Control+Shift" Command="{Binding SelectedTab.Document.ZoomInCommand}" />
+        <KeyBinding Key="Add" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomInCommand}" />
+        <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomOutCommand}" />
+        <KeyBinding Key="Subtract" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomOutCommand}" />
+        <KeyBinding Key="D0" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomResetCommand}" />
+        <KeyBinding Key="NumPad0" Modifiers="Control" Command="{Binding SelectedTab.Document.ZoomResetCommand}" />
+        <KeyBinding Key="F5" Command="{Binding SelectedTab.Document.ReloadCommand}" />
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding SelectedTab.Document.ReloadCommand}" />
+        <KeyBinding Key="Left" Modifiers="Alt" Command="{Binding SelectedTab.Document.BackCommand}" />
+        <KeyBinding Key="Right" Modifiers="Alt" Command="{Binding SelectedTab.Document.ForwardCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding SelectedTab.Document.CloseFindCommand}" />
+        <KeyBinding Key="W" Modifiers="Control" Command="{Binding CloseTabCommand}" />
+        <KeyBinding Key="Tab" Modifiers="Control" Command="{Binding NextTabCommand}" />
+        <KeyBinding Key="PageDown" Modifiers="Control" Command="{Binding NextTabCommand}" />
+        <KeyBinding Key="Tab" Modifiers="Control+Shift" Command="{Binding PreviousTabCommand}" />
+        <KeyBinding Key="PageUp" Modifiers="Control" Command="{Binding PreviousTabCommand}" />
+    </ui:FluentWindow.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{Binding SelectedTab.Document.WindowTitle}">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/cMdViewer;component/Assets/AppIcon32.png" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <TabControl x:Name="TabStrip"
+                    Grid.Row="1"
+                    Style="{StaticResource TabStripStyle}"
+                    ItemContainerStyle="{StaticResource TabStripItemStyle}"
+                    ItemsSource="{Binding Tabs}"
+                    SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
+                    SelectionChanged="OnTabStripSelectionChanged"
+                    Visibility="{Binding ShowTabs, Converter={StaticResource BooleanToVisibility}}"
+                    AutomationProperties.Name="Tabs">
+            <TabControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:MainTab}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding Document.DocumentTitle}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <!-- Not focusable, so closing a background tab leaves keyboard focus in the page. -->
+                        <ui:Button Grid.Column="1"
+                                   Width="{StaticResource TabCloseButtonSize}"
+                                   Height="{StaticResource TabCloseButtonSize}"
+                                   Margin="{StaticResource TabCloseButtonMargin}"
+                                   Padding="{StaticResource ToolbarButtonPadding}"
+                                   Appearance="Transparent"
+                                   Focusable="False"
+                                   Command="{Binding DataContext.CloseTabCommand, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                   CommandParameter="{Binding}"
+                                   ToolTip="Close tab (Ctrl+W)"
+                                   AutomationProperties.Name="Close tab">
+                            <ui:SymbolIcon FontSize="{StaticResource TabCloseIconSize}" Symbol="Dismiss24" />
+                        </ui:Button>
+                    </Grid>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+
+        <!-- Every tab's view stays in the tree, so switching tabs never recreates or re-parents a WebView2. -->
+        <ItemsControl x:Name="TabHost"
+                      Grid.Row="2"
+                      Focusable="False"
+                      ItemsSource="{Binding Tabs}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:MainTab}">
+                    <ContentControl Content="{Binding View}"
+                                    Focusable="False"
+                                    IsTabStop="False"
+                                    Visibility="{Binding IsSelected, Converter={StaticResource BooleanToVisibility}}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</ui:FluentWindow>

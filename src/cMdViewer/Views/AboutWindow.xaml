@@ -1,0 +1,178 @@
+<ui:FluentWindow x:Class="cMdViewer.Views.AboutWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:services="clr-namespace:cMdViewer.Services"
+                 xmlns:vm="clr-namespace:cMdViewer.ViewModels"
+                 mc:Ignorable="d"
+                 d:DataContext="{d:DesignInstance Type=vm:AboutViewModel}"
+                 Title="About"
+                 Width="{DynamicResource AboutWindowWidth}"
+                 Height="{DynamicResource AboutWindowHeight}"
+                 MinWidth="{DynamicResource AboutWindowMinWidth}"
+                 MinHeight="{DynamicResource AboutWindowMinHeight}"
+                 MaxWidth="{DynamicResource AboutWindowMaxWidth}"
+                 MaxHeight="{DynamicResource AboutWindowMaxHeight}"
+                 ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True">
+
+    <ui:FluentWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/cMdViewer;component/Resources/AboutLayout.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="AboutSectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                <Setter Property="Margin" Value="{StaticResource AboutSectionHeaderMargin}" />
+            </Style>
+
+            <Style x:Key="AboutSummaryStyle" TargetType="ui:TextBlock">
+                <Setter Property="FontTypography" Value="Caption" />
+                <Setter Property="Appearance" Value="Secondary" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <!-- A notice without a note takes no room, so the license text starts right under the header. -->
+            <Style x:Key="AboutNoteStyle" TargetType="ui:TextBlock" BasedOn="{StaticResource AboutSummaryStyle}">
+                <Setter Property="Margin" Value="{StaticResource AboutNoticeNoteMargin}" />
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding HasNote}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="AboutLinkStyle" TargetType="ui:HyperlinkButton" BasedOn="{StaticResource {x:Type ui:HyperlinkButton}}">
+                <Setter Property="Margin" Value="{StaticResource AboutLinkMargin}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding HasLink}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="AboutBadgeStyle" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="{StaticResource AboutBadgeBorderThickness}" />
+                <Setter Property="CornerRadius" Value="{StaticResource AboutBadgeCornerRadius}" />
+                <Setter Property="Padding" Value="{StaticResource AboutBadgePadding}" />
+            </Style>
+
+            <Style x:Key="AboutLicenseTextStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{StaticResource AboutLicenseFontSize}" />
+                <Setter Property="LineHeight" Value="{StaticResource AboutLicenseLineHeight}" />
+                <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <!-- One license: its name and what it covers, a badge with the license, and the full text and the project page once opened. -->
+            <DataTemplate x:Key="AboutNoticeTemplate" DataType="{x:Type services:AboutNotice}">
+                <ui:CardExpander Margin="{StaticResource AboutCardMargin}">
+                    <ui:CardExpander.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" />
+                                <ui:TextBlock Style="{StaticResource AboutSummaryStyle}" Text="{Binding Summary}" />
+                            </StackPanel>
+                            <Border Grid.Column="1"
+                                    Margin="{StaticResource AboutBadgeMargin}"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource AboutBadgeStyle}">
+                                <ui:TextBlock FontTypography="Caption" Appearance="Secondary" Text="{Binding License}" />
+                            </Border>
+                        </Grid>
+                    </ui:CardExpander.Header>
+
+                    <StackPanel>
+                        <ui:TextBlock Style="{StaticResource AboutNoteStyle}" Text="{Binding Note}" />
+                        <Border Padding="{StaticResource AboutLicensePadding}"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                CornerRadius="{StaticResource ControlCornerRadius}">
+                            <TextBlock Style="{StaticResource AboutLicenseTextStyle}" Text="{Binding Text}" />
+                        </Border>
+                        <ui:HyperlinkButton Style="{StaticResource AboutLinkStyle}"
+                                            Icon="{ui:SymbolIcon Open24}"
+                                            Content="{Binding LinkText}"
+                                            Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType={x:Type ui:FluentWindow}}}"
+                                            CommandParameter="{Binding Link}" />
+                    </StackPanel>
+                </ui:CardExpander>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0"
+                     Title="About"
+                     ShowMinimize="False"
+                     ShowMaximize="False"
+                     CanMaximize="False">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/cMdViewer;component/Assets/AppIcon32.png" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="{StaticResource AboutContentMaxWidth}" Margin="{StaticResource AboutPagePadding}">
+
+                <!-- Identity -->
+                <StackPanel HorizontalAlignment="Center" Margin="{StaticResource AboutIdentityMargin}">
+                    <Image Width="{StaticResource AboutIconSize}"
+                           Height="{StaticResource AboutIconSize}"
+                           HorizontalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="pack://application:,,,/cMdViewer;component/Assets/AppIcon.png"
+                           AutomationProperties.Name="{Binding ProductName}" />
+                    <ui:TextBlock Margin="{StaticResource AboutNameMargin}"
+                                  HorizontalAlignment="Center"
+                                  FontTypography="Title"
+                                  Text="{Binding ProductName}" />
+                    <ui:TextBlock Margin="{StaticResource AboutTaglineMargin}"
+                                  HorizontalAlignment="Center"
+                                  Appearance="Secondary"
+                                  TextAlignment="Center"
+                                  TextWrapping="Wrap"
+                                  Text="{Binding Description}" />
+                    <Border Margin="{StaticResource AboutVersionMargin}"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource AboutBadgeStyle}">
+                        <ui:TextBlock FontTypography="Caption"
+                                      Appearance="Secondary"
+                                      Text="{Binding Version, StringFormat='Version {0}'}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- License -->
+                <TextBlock Style="{StaticResource AboutSectionHeaderStyle}" Text="License" />
+                <ContentControl Content="{Binding Application}" ContentTemplate="{StaticResource AboutNoticeTemplate}" />
+
+                <!-- Open-source software -->
+                <TextBlock Style="{StaticResource AboutSectionHeaderStyle}" Text="Open-source software" />
+                <ui:TextBlock Margin="{StaticResource AboutSectionIntroMargin}"
+                              Style="{StaticResource AboutSummaryStyle}"
+                              Text="This app is built on the projects below. Their licenses ask that these notices go with every copy, so they are reproduced here." />
+                <ItemsControl ItemsSource="{Binding ThirdParty}" ItemTemplate="{StaticResource AboutNoticeTemplate}" />
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ui:FluentWindow>

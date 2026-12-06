@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>cMdViewer</RootNamespace>
+    <AssemblyName>cMdViewer</AssemblyName>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Description>A fast, lightweight Markdown viewer</Description>
+    <!-- AppProgram.Main forwards to a running instance before App.xaml loads, so App.xaml is a plain page, not a generated entry point. -->
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <StartupObject>cMdViewer.AppProgram</StartupObject>
+  </PropertyGroup>
+
+  <!-- Publish-App.ps1 -StartupTrace sets this; without it the startup trace compiles out entirely. -->
+  <PropertyGroup Condition="'$(StartupTrace)' == 'true'">
+    <DefineConstants>$(DefineConstants);STARTUP_TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\cMdViewer.Core\cMdViewer.Core.csproj" />
+    <ProjectReference Include="..\cMdViewer.Editor\cMdViewer.Editor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="cMdViewer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\AppIcon32.png" />
+    <Resource Include="Assets\AppIcon.png" />
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\MarkdownFile.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Web\**\*" Exclude="Web\**\*.map" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The About window reads its license texts from the assembly, so none of them can be missing at run time. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Notices\AboutNotices.json" LogicalName="cMdViewer.Notices.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Notices\AboutNotice*.txt" LogicalName="cMdViewer.Notices.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="cMdViewer.Notices.AboutNoticeCMdViewer.txt" />
+    <EmbeddedResource Include="Web\vendor\highlight\LICENSE" LogicalName="cMdViewer.Notices.AboutNoticeHighlightJs.txt" />
+    <EmbeddedResource Include="Web\vendor\katex\LICENSE" LogicalName="cMdViewer.Notices.AboutNoticeKatex.txt" />
+    <EmbeddedResource Include="Web\vendor\mermaid\LICENSE" LogicalName="cMdViewer.Notices.AboutNoticeMermaid.txt" />
+  </ItemGroup>
+
+</Project>
